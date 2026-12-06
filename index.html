@@ -414,7 +414,7 @@
       justify-content: flex-end;
       text-align: left;
     }
-    .demo-log div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .demo-log div { white-space: normal; overflow-wrap: anywhere; }   /* длинная строка — переносом, не «…» */
     .demo-log b { color: #6d8bff; font-weight: 600; }
     .demo-chat-bar {
       display: flex;
@@ -426,6 +426,7 @@
     }
     .demo-chat-prefix { color: #6d8bff; flex-shrink: 0; }
     .demo-typed { color: #e7e9f2; word-break: normal; overflow-wrap: break-word; text-align: left; }
+    .demo-typed b { color: #6d8bff; font-weight: 600; }
     .demo-cursor {
       color: #6d8bff;
       animation: blink 1s step-end infinite;
@@ -1077,7 +1078,7 @@
           <div><b>/me</b> подошёл к водительской двери</div>
         </div>
         <div class="demo-chat-bar">
-          <span class="demo-typed" id="demo-typed"><span style="color:#6d8bff">/me</span> достал из кармана удостоверение</span><span class="demo-cursor">|</span>
+          <span class="demo-typed" id="demo-typed"><b>/me</b> достал из кармана удостоверение</span><span class="demo-cursor">|</span>
         </div>
       </div>
     </div>
@@ -1104,7 +1105,7 @@
           <div>Вы имеете право на получение адвокатской помощи.</div>
         </div>
         <div class="demo-chat-bar">
-          <span class="demo-typed" id="demo-typed2"><span style="color:#6d8bff">/d</span> [ФСБ] - [Пра-во]: Запрашиваю адвоката к ФСИН</span><span class="demo-cursor">|</span>
+          <span class="demo-typed" id="demo-typed2"><b>/d</b> [ФСБ] - [Пра-во]: Запрашиваю адвоката к ФСИН</span><span class="demo-cursor">|</span>
         </div>
       </div>
     </div>
@@ -1643,7 +1644,7 @@
   function renderTyped(text) {
     if (/^\/(me|do|doc|n)\b/.test(text)) {
       const match = text.match(/^(\/\w+)(.*)/s);
-      typed.innerHTML = `<span style="color:#6d8bff">${match[1]}</span>${match[2]}`;
+      typed.innerHTML = `<b>${match[1]}</b>${match[2]}`;
     } else {
       typed.textContent = text;
     }
@@ -1762,7 +1763,7 @@
   function renderTyped2(text) {
     if (/^\/(d|me|do)\b/.test(text)) {
       const match = text.match(/^(\/\w+)(.*)/s);
-      typed2.innerHTML = `<span style="color:#6d8bff">${match[1]}</span>${match[2]}`;
+      typed2.innerHTML = `<b>${match[1]}</b>${match[2]}`;
     } else {
       typed2.textContent = text;
     }
