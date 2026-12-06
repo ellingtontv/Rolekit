@@ -6,7 +6,7 @@
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
   <title>RoleKit — отыгровки одной кнопкой для Radmir RP и Hassle Online</title>
   <meta name="description" content="Отыгровки, автотекст и кодексы по одной кнопке, запись экрана. Ник, звание и фракция подставляются сами. Бесплатно для Windows." />
-  <meta name="theme-color" content="#0d0d14" />
+  <meta name="theme-color" content="#0d0f16" />
   <link rel="canonical" href="https://rolekit.ellingtontv.fun/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="RoleKit" />
@@ -14,22 +14,22 @@
   <meta property="og:url" content="https://rolekit.ellingtontv.fun/" />
   <meta property="og:title" content="RoleKit — отыгровки одной кнопкой" />
   <meta property="og:description" content="Для Radmir RP и Hassle Online. Отыгровки, автотекст и кодексы по одной кнопке, запись экрана. Ник, звание и фракция подставляются сами. Бесплатно для Windows." />
-  <meta property="og:image" content="https://rolekit.ellingtontv.fun/og.png?v=1" />
+  <meta property="og:image" content="https://rolekit.ellingtontv.fun/og.png?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="RoleKit — отыгровки одной кнопкой для Radmir RP и Hassle Online" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://rolekit.ellingtontv.fun/og.png?v=1" />
+  <meta name="twitter:image" content="https://rolekit.ellingtontv.fun/og.png?v=2" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    @import url('assets/fonts/fonts.css');   /* Golos Text и Unbounded — как в RoleKit 2.0, локально */
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
 
     body {
-      background: #0d0d14;
-      color: #c8c8d8;
-      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      background: #0d0f16;
+      color: #d6dbf0;
+      font-family: 'Golos Text', 'Segoe UI', system-ui, sans-serif;
       line-height: 1.6;
       overflow-x: hidden;
     }
@@ -43,7 +43,7 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 100;
-      background: rgba(13,13,20,0.7);
+      background: rgba(13,15,22,0.7);
       backdrop-filter: blur(20px);
       border-bottom: 1px solid rgba(255,255,255,0.05);
     }
@@ -53,24 +53,27 @@
       gap: 10px;
       text-decoration: none;
     }
+    /* знак «R» как у RoleKit 2.0: тёмная плитка, синяя кромка, белая R */
     .logo-icon {
       width: 32px; height: 32px;
-      background: linear-gradient(135deg, #3d5ce8, #6b8fff);
-      border-radius: 7px;
+      background: linear-gradient(180deg, #1e243e, #0d0f18);
+      border: 2px solid #6d8bff;
+      border-radius: 9px;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 16px; color: #fff;
+      font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 15px; color: #fff;
       flex-shrink: 0;
     }
     .logo-text {
+      font-family: 'Unbounded', sans-serif;
       font-size: 15px;
       font-weight: 700;
-      letter-spacing: 2.5px;
+      letter-spacing: 1.5px;
       color: #fff;
     }
     .nav-right { display: flex; align-items: center; gap: 24px; }
     .nav-link {
       font-size: 14px;
-      color: #7070a0;
+      color: #7a829f;
       text-decoration: none;
       transition: color .2s;
     }
@@ -79,13 +82,13 @@
       font-size: 13px;
       font-weight: 600;
       color: #fff;
-      background: #3d5ce8;
+      background: #6d8bff;
       padding: 8px 20px;
       border-radius: 7px;
       text-decoration: none;
       transition: background .2s;
     }
-    .nav-btn:hover { background: #2d4cd8; }
+    .nav-btn:hover { background: #5470e0; }
 
     /* ── HERO ── */
     .hero {
@@ -118,7 +121,7 @@
       transform: translateX(-50%);
       width: 900px;
       height: 600px;
-      background: radial-gradient(ellipse, rgba(61,92,232,0.18) 0%, transparent 70%);
+      background: radial-gradient(ellipse, rgba(109,139,255,0.18) 0%, transparent 70%);
       pointer-events: none;
     }
 
@@ -129,7 +132,7 @@
       font-size: 11px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: #5b7ef5;
+      color: #6d8bff;
       margin-bottom: 24px;
       opacity: 0;
       animation: up .6s .1s ease forwards;
@@ -137,14 +140,14 @@
     .hero-eyebrow::before, .hero-eyebrow::after {
       content: '';
       width: 24px; height: 1px;
-      background: #3d5ce8;
+      background: #6d8bff;
     }
 
     .hero-appname {
       font-size: clamp(16px, 2.5vw, 22px);
       font-weight: 700;
       letter-spacing: 8px;
-      color: rgba(91,126,245,0.45);
+      color: rgba(109,139,255,0.45);
       margin-bottom: 16px;
       opacity: 0;
       animation: up .6s .15s ease forwards;
@@ -162,14 +165,14 @@
       animation: up .7s .2s ease forwards;
     }
     .h1-dim {
-      color: #6c6c8a;
+      color: #7a829f;
     }
 
     .hero-sub {
       font-size: clamp(15px, 2vw, 18px);
-      color: #8a8aa8;
+      color: #8b92ad;
       max-width: 460px;
-      color: #8c8ca8;
+      color: #8b92ad;
       margin-bottom: 40px;
       opacity: 0;
       animation: up .7s .3s ease forwards;
@@ -187,7 +190,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #3d5ce8;
+      background: #6d8bff;
       color: #fff;
       padding: 13px 32px;
       border-radius: 8px;
@@ -195,28 +198,28 @@
       font-weight: 600;
       font-size: 15px;
       transition: background .2s, transform .15s, box-shadow .2s;
-      box-shadow: 0 0 32px rgba(61,92,232,0.35);
+      box-shadow: 0 0 32px rgba(109,139,255,0.35);
     }
-    .btn-dl:hover { background: #2d4cd8; transform: translateY(-2px); box-shadow: 0 0 48px rgba(61,92,232,0.5); }
+    .btn-dl:hover { background: #5470e0; transform: translateY(-2px); box-shadow: 0 0 48px rgba(109,139,255,0.5); }
     .btn-ghost {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      color: #8c8ca8;
+      color: #8b92ad;
       padding: 13px 24px;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 500;
       font-size: 15px;
-      border: 1px solid #1e1e30;
+      border: 1px solid #1f2538;
       transition: color .2s, border-color .2s;
     }
-    .btn-ghost:hover { color: #fff; border-color: #3d5ce8; }
+    .btn-ghost:hover { color: #fff; border-color: #6d8bff; }
 
     .hero-meta {
       margin-top: 14px;
       font-size: 12px;
-      color: #5e5e7a;
+      color: #5d6585;
       opacity: 0;
       animation: up .7s .5s ease forwards;
     }
@@ -227,19 +230,19 @@
       gap: 8px;
       margin-top: 18px;
       padding: 7px 14px;
-      border: 1px solid #23233a;
+      border: 1px solid #232a40;
       border-radius: 999px;
-      background: rgba(17,17,25,.7);
+      background: rgba(17,20,31,.7);
       font-size: 13px;
-      color: #a0a0c0;
+      color: #9aa2c0;
       opacity: 0;
       animation: up .7s .6s ease forwards;
       transition: border-color .4s, box-shadow .4s;
     }
     .dl-count b { color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .dl-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.6); animation: dlpulse 2s infinite; }
-    @keyframes dlpulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.55); } 70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
-    .dl-count.bump { border-color: #22c55e; box-shadow: 0 0 24px rgba(34,197,94,.25); }
+    .dl-dot { width: 7px; height: 7px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61,220,132,.6); animation: dlpulse 2s infinite; }
+    @keyframes dlpulse { 0% { box-shadow: 0 0 0 0 rgba(61,220,132,.55); } 70% { box-shadow: 0 0 0 8px rgba(61,220,132,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,132,0); } }
+    .dl-count.bump { border-color: #3ddc84; box-shadow: 0 0 24px rgba(61,220,132,.25); }
     .final .dl-count { animation: none; opacity: 1; margin: 18px auto 0; }
 
     /* ── APP PREVIEW ── */
@@ -256,26 +259,26 @@
       transform: translateX(-50%);
       width: 80%;
       height: 120px;
-      background: radial-gradient(ellipse, rgba(61,92,232,0.25) 0%, transparent 70%);
+      background: radial-gradient(ellipse, rgba(109,139,255,0.25) 0%, transparent 70%);
       pointer-events: none;
     }
     .preview-window {
       width: min(520px, 90vw);
-      background: #15151f;
+      background: #121626;
       border: 1px solid rgba(255,255,255,0.08);
       border-radius: 14px;
       overflow: hidden;
       box-shadow:
         0 0 0 1px rgba(0,0,0,.4),
         0 32px 80px rgba(0,0,0,.6),
-        0 0 80px rgba(61,92,232,0.08);
+        0 0 80px rgba(109,139,255,0.08);
     }
     .window-titlebar {
       display: flex;
       align-items: center;
       gap: 8px;
       padding: 10px 14px;
-      background: #0f0f18;
+      background: #0c0f18;
       border-bottom: 1px solid rgba(255,255,255,0.05);
     }
     .dot { width: 10px; height: 10px; border-radius: 50%; }
@@ -286,7 +289,7 @@
       flex: 1;
       text-align: center;
       font-size: 12px;
-      color: #6c6c8a;
+      color: #7a829f;
       letter-spacing: 1px;
     }
     .window-body img {
@@ -295,25 +298,25 @@
     }
     /* плейсхолдер если нет скрина */
     .window-placeholder {
-      background: #12121c;
+      background: #11141f;
       padding: 40px 32px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
     .ph-row {
-      background: #1a1a2a;
+      background: #1c2030;
       border-radius: 6px;
       height: 36px;
     }
     .ph-row.short { width: 60%; }
     .ph-row.tall { height: 56px; }
-    .ph-row.accent { background: #1e2540; }
+    .ph-row.accent { background: #151b31; }
 
     /* ── DIVIDER ── */
     .divider {
       border: none;
-      border-top: 1px solid #1a1a28;
+      border-top: 1px solid #1c2030;
       margin: 0;
     }
 
@@ -327,7 +330,7 @@
       font-size: 11px;
       letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: #3d5ce8;
+      color: #6d8bff;
       margin-bottom: 14px;
       text-align: center;
     }
@@ -341,7 +344,7 @@
     }
     .subtitle {
       font-size: 16px;
-      color: #8282a4;
+      color: #8b92ad;
       max-width: 480px;
       text-align: center;
       margin: 0 auto;
@@ -362,7 +365,7 @@
       font-size: 11px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: #5e5e7a;
+      color: #5d6585;
     }
     .demo-keys {
       display: flex;
@@ -370,14 +373,14 @@
       gap: 8px;
     }
     .demo-key {
-      background: #1a1a2a;
-      border: 1px solid #2a2a40;
-      border-bottom: 3px solid #2a2a40;
+      background: #1c2030;
+      border: 1px solid #2f3a66;
+      border-bottom: 3px solid #2f3a66;
       border-radius: 7px;
       padding: 10px 18px;
       font-size: 15px;
       font-weight: 700;
-      color: #a0a0d0;
+      color: #9fb3ff;
       transition: transform .1s, border-bottom-width .1s, background .15s;
       min-width: 52px;
       text-align: center;
@@ -385,16 +388,16 @@
     .demo-key.pressed {
       transform: translateY(2px);
       border-bottom-width: 1px;
-      background: #3d5ce8;
+      background: #6d8bff;
       color: #fff;
-      border-color: #2a4ab8;
+      border-color: #4560d0;
     }
-    .demo-plus { color: #5e5e7a; font-size: 18px; }
-    .demo-hint { font-size: 13px; color: #5e5e7a; }
-    .demo-arrow { font-size: 28px; color: #2a2a40; margin-top: 28px; }
+    .demo-plus { color: #5d6585; font-size: 18px; }
+    .demo-hint { font-size: 13px; color: #5d6585; }
+    .demo-arrow { font-size: 28px; color: #2f3a66; margin-top: 28px; }
     .demo-chat {
-      background: #111119;
-      border: 1px solid #1e1e30;
+      background: #11141f;
+      border: 1px solid #1f2538;
       border-radius: 10px;
       padding: 14px 18px;
       min-width: 340px;
@@ -403,7 +406,7 @@
     .demo-log {
       font-size: 12.5px;
       line-height: 1.55;
-      color: #9a9ab8;
+      color: #9aa2c0;
       margin-bottom: 8px;
       min-height: 78px;
       display: flex;
@@ -411,8 +414,8 @@
       justify-content: flex-end;
       text-align: left;
     }
-    .demo-log div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .demo-log b { color: #5b7ef5; font-weight: 600; }
+    .demo-log div { white-space: normal; overflow-wrap: anywhere; }   /* длинная строка — переносом, не «…» */
+    .demo-log b { color: #6d8bff; font-weight: 600; }
     .demo-chat-bar {
       display: flex;
       align-items: center;
@@ -421,10 +424,11 @@
       font-family: 'Consolas', monospace;
       min-height: 22px;
     }
-    .demo-chat-prefix { color: #5b7ef5; flex-shrink: 0; }
-    .demo-typed { color: #d0d0e8; word-break: normal; overflow-wrap: break-word; text-align: left; }
+    .demo-chat-prefix { color: #6d8bff; flex-shrink: 0; }
+    .demo-typed { color: #e7e9f2; word-break: normal; overflow-wrap: break-word; text-align: left; }
+    .demo-typed b { color: #6d8bff; font-weight: 600; }
     .demo-cursor {
-      color: #5b7ef5;
+      color: #6d8bff;
       animation: blink 1s step-end infinite;
       flex-shrink: 0;
     }
@@ -433,14 +437,14 @@
       font-size: 13px;
       padding: 10px 14px;
       min-width: auto;
-      color: #5b7ef5;
-      border-color: #3d5ce8;
+      color: #6d8bff;
+      border-color: #6d8bff;
     }
     .demo-divider {
       width: 100%;
       max-width: 700px;
       margin: 36px auto;
-      border-top: 1px solid #1a1a28;
+      border-top: 1px solid #1c2030;
     }
 
     /* ── COMPARE ── */
@@ -452,13 +456,13 @@
     }
     @media (max-width: 580px) { .compare-grid { grid-template-columns: 1fr; } }
     .cmp {
-      background: #111119;
-      border: 1px solid #1a1a28;
+      background: #11141f;
+      border: 1px solid #1c2030;
       border-radius: 12px;
       padding: 24px;
     }
-    .cmp.bad { border-color: #2a1515; }
-    .cmp.good { border-color: #152a1a; }
+    .cmp.bad { border-color: #2a1620; }
+    .cmp.good { border-color: #0f2a1c; }
     .cmp-head {
       font-size: 12px;
       font-weight: 600;
@@ -466,21 +470,21 @@
       text-transform: uppercase;
       margin-bottom: 16px;
     }
-    .cmp.bad .cmp-head { color: #e05555; }
-    .cmp.good .cmp-head { color: #22c55e; }
+    .cmp.bad .cmp-head { color: #ff8fa3; }
+    .cmp.good .cmp-head { color: #3ddc84; }
     .cmp ul { list-style: none; }
     .cmp ul li {
       font-size: 14px;
-      color: #7070a0;
+      color: #7a829f;
       padding: 7px 0;
-      border-bottom: 1px solid #1a1a28;
+      border-bottom: 1px solid #1c2030;
       display: flex;
       gap: 10px;
       align-items: flex-start;
     }
     .cmp ul li:last-child { border: none; }
-    .cmp.bad ul li .ico { color: #e05555; flex-shrink: 0; }
-    .cmp.good ul li .ico { color: #22c55e; flex-shrink: 0; }
+    .cmp.bad ul li .ico { color: #ff8fa3; flex-shrink: 0; }
+    .cmp.good ul li .ico { color: #3ddc84; flex-shrink: 0; }
 
     /* ── FEATURES ── */
     .feat-grid {
@@ -488,17 +492,17 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1px;
-      background: #1a1a28;
-      border: 1px solid #1a1a28;
+      background: #1c2030;
+      border: 1px solid #1c2030;
       border-radius: 14px;
       overflow: hidden;
     }
     .feat {
-      background: #0d0d14;
+      background: #0d0f16;
       padding: 28px 26px;
       transition: background .2s;
     }
-    .feat:hover { background: #111119; }
+    .feat:hover { background: #11141f; }
     .feat-icon {
       font-size: 22px;
       margin-bottom: 12px;
@@ -507,17 +511,17 @@
     .feat h3 {
       font-size: 15px;
       font-weight: 600;
-      color: #d0d0e8;
+      color: #e7e9f2;
       margin-bottom: 6px;
     }
     .feat p {
       font-size: 13px;
-      color: #7c7c98;
+      color: #8b92ad;
       line-height: 1.6;
     }
 
     /* ── SCREENSHOTS ── */
-    .shots-bg { background: #0a0a10; }
+    .shots-bg { background: #0a0c12; }
     .shots-slider-wrap {
       position: relative;
       margin-top: 48px;
@@ -537,7 +541,7 @@
       scroll-snap-align: start;
       border-radius: 10px;
       overflow: hidden;
-      border: 1px solid #1a1a28;
+      border: 1px solid #1c2030;
       transition: transform .25s, border-color .25s, box-shadow .25s;
       cursor: zoom-in;
     }
@@ -545,9 +549,9 @@
       position: absolute;
       top: 50%;
       transform: translateY(-60%);
-      background: #1a1a28;
-      border: 1px solid #2a2a40;
-      color: #a0a0c0;
+      background: #1c2030;
+      border: 1px solid #2f3a66;
+      color: #9aa2c0;
       width: 38px; height: 38px;
       border-radius: 50%;
       font-size: 16px;
@@ -556,7 +560,7 @@
       transition: background .2s, color .2s;
       z-index: 2;
     }
-    .slider-btn:hover { background: #3d5ce8; color: #fff; border-color: #3d5ce8; }
+    .slider-btn:hover { background: #6d8bff; color: #fff; border-color: #6d8bff; }
     .slider-btn.prev { left: -18px; }
     .slider-btn.next { right: -18px; }
 
@@ -583,7 +587,7 @@
       position: fixed;
       top: 20px; right: 24px;
       font-size: 28px;
-      color: #8c8ca8;
+      color: #8b92ad;
       cursor: pointer;
       line-height: 1;
       transition: color .2s;
@@ -604,7 +608,7 @@
       transition: background .2s;
       z-index: 1001;
     }
-    .lightbox-nav:hover { background: rgba(61,92,232,0.6); }
+    .lightbox-nav:hover { background: rgba(109,139,255,0.6); }
     .lightbox-nav.prev { left: 20px; }
     .lightbox-nav.next { right: 20px; }
     .lightbox-counter {
@@ -613,7 +617,7 @@
       left: 50%;
       transform: translateX(-50%);
       font-size: 13px;
-      color: #7c7c98;
+      color: #8b92ad;
     }
     @keyframes zoomIn {
       from { opacity: 0; transform: scale(0.9); }
@@ -621,8 +625,8 @@
     }
     .shot:hover {
       transform: translateY(-6px);
-      border-color: #3d5ce8;
-      box-shadow: 0 16px 48px rgba(61,92,232,0.15);
+      border-color: #6d8bff;
+      box-shadow: 0 16px 48px rgba(109,139,255,0.15);
     }
     .shot img { width: 100%; display: block; }
     .panels-row {
@@ -633,14 +637,14 @@
       max-width: 760px;
       align-items: start;
     }
-    .panels-row .shot { background: #111119; }
+    .panels-row .shot { background: #11141f; }
 
     .shot-cap {
-      background: #0f0f18;
+      background: #0c0f18;
       text-align: center;
       font-size: 12px;
       letter-spacing: 1px;
-      color: #8a8aa8;
+      color: #8b92ad;
       padding: 10px 8px;
       text-transform: uppercase;
     }
@@ -662,7 +666,7 @@
       position: absolute;
       top: -11px;
       right: 20px;
-      background: #3d5ce8;
+      background: #6d8bff;
       color: #fff;
       font-size: 11px;
       font-weight: 700;
@@ -675,11 +679,11 @@
       max-width: 980px;
       margin: 20px auto 0;
       font-size: 13px;
-      color: #7c7c98;
+      color: #8b92ad;
       text-align: center;
       line-height: 1.7;
     }
-    .plans-note a, .faq-a a, .pay-box a { color: #5b7ef5; text-decoration: none; }
+    .plans-note a, .faq-a a, .pay-box a { color: #6d8bff; text-decoration: none; }
     .plans-note a:hover, .faq-a a:hover, .pay-box a:hover { text-decoration: underline; }
 
     /* ── ОКНО ОПЛАТЫ (заглушка, пока платёжка не подключена) ── */
@@ -695,24 +699,24 @@
     }
     .pay-modal.open { display: flex; }
     .pay-box {
-      background: #111119;
-      border: 1px solid #3d5ce8;
+      background: #11141f;
+      border: 1px solid #6d8bff;
       border-radius: 14px;
       padding: 28px;
       max-width: 440px;
       width: 100%;
       position: relative;
-      color: #a0a0c0;
+      color: #9aa2c0;
       font-size: 14px;
       line-height: 1.7;
     }
     .pay-box h3 { color: #fff; font-size: 20px; font-weight: 700; margin-bottom: 4px; }
-    .pay-box .pay-sum { color: #5b7ef5; font-weight: 700; font-size: 15px; margin-bottom: 16px; }
+    .pay-box .pay-sum { color: #6d8bff; font-weight: 700; font-size: 15px; margin-bottom: 16px; }
     .pay-box .pay-soon {
-      background: #1a1a28;
+      background: #1c2030;
       border-radius: 8px;
       padding: 12px 14px;
-      color: #c8c8d8;
+      color: #d6dbf0;
       margin-bottom: 16px;
     }
     .pay-box .pay-close {
@@ -721,49 +725,49 @@
       right: 14px;
       background: none;
       border: none;
-      color: #7c7c98;
+      color: #8b92ad;
       font-size: 20px;
       cursor: pointer;
     }
     .pay-box .pay-close:hover { color: #fff; }
     .pay-box .plan-action { margin-top: 8px; }
-    .pay-label { display: block; color: #d8d8e8; font-weight: 600; font-size: 13px; margin-bottom: 6px; }
+    .pay-label { display: block; color: #e7e9f2; font-weight: 600; font-size: 13px; margin-bottom: 6px; }
     .pay-input {
       width: 100%;
-      background: #0d0d14;
-      border: 1px solid #2a2a40;
+      background: #0d0f16;
+      border: 1px solid #2f3a66;
       border-radius: 8px;
       padding: 11px 12px;
       color: #fff;
       font: 14px/1.3 Consolas, 'Courier New', monospace;
       outline: none;
     }
-    .pay-input:focus { border-color: #5b7ef5; }
-    .pay-input.bad { border-color: #e05a5a; }
-    .pay-hint { font-size: 12.5px; color: #70708f; margin: 8px 0 4px; line-height: 1.55; }
-    .pay-err { color: #ff7b7b; font-size: 13px; min-height: 0; margin: 4px 0 0; }
+    .pay-input:focus { border-color: #6d8bff; }
+    .pay-input.bad { border-color: #ff8fa3; }
+    .pay-hint { font-size: 12.5px; color: #7a829f; margin: 8px 0 4px; line-height: 1.55; }
+    .pay-err { color: #ff8fa3; font-size: 13px; min-height: 0; margin: 4px 0 0; }
     .pay-err:empty { display: none; }
     .pay-go { width: 100%; border: none; cursor: pointer; font: inherit; }
     .pay-go:disabled { opacity: .6; cursor: wait; }
-    .pay-legal { font-size: 11.5px; color: #7a7a94; margin-top: 12px; line-height: 1.55; }
+    .pay-legal { font-size: 11.5px; color: #7a829f; margin-top: 12px; line-height: 1.55; }
     .plan {
-      background: #111119;
-      border: 1px solid #1a1a28;
+      background: #11141f;
+      border: 1px solid #1c2030;
       border-radius: 14px;
       padding: 28px;
     }
     .plan.pro {
-      border-color: #3d5ce8;
-      background: linear-gradient(160deg, #131830, #111119);
+      border-color: #6d8bff;
+      background: linear-gradient(160deg, #151b31, #11141f);
     }
     .plan-tier {
       font-size: 11px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: #6c6c8a;
+      color: #7a829f;
       margin-bottom: 8px;
     }
-    .plan.pro .plan-tier { color: #5b7ef5; }
+    .plan.pro .plan-tier { color: #6d8bff; }
     .plan-price {
       font-size: 32px;
       font-weight: 800;
@@ -771,19 +775,19 @@
       margin-bottom: 4px;
       line-height: 1;
     }
-    .plan-price sub { font-size: 14px; font-weight: 400; color: #6c6c8a; }
-    .plan-note { font-size: 12px; color: #6c6c8a; margin-bottom: 24px; margin-top: 4px; }
+    .plan-price sub { font-size: 14px; font-weight: 400; color: #7a829f; }
+    .plan-note { font-size: 12px; color: #7a829f; margin-bottom: 24px; margin-top: 4px; }
     .plan ul { list-style: none; margin-bottom: 24px; }
     .plan ul li {
       font-size: 13px;
-      color: #7070a0;
+      color: #7a829f;
       padding: 6px 0;
       display: flex;
       gap: 8px;
-      border-bottom: 1px solid #1a1a28;
+      border-bottom: 1px solid #1c2030;
     }
     .plan ul li:last-child { border: none; }
-    .plan ul li .ok { color: #22c55e; }
+    .plan ul li .ok { color: #3ddc84; }
     .plan-action {
       display: block;
       text-align: center;
@@ -794,10 +798,10 @@
       text-decoration: none;
       transition: background .2s;
     }
-    .plan-action.dl { background: #1e1e2e; color: #a0a0c0; }
-    .plan-action.dl:hover { background: #252535; }
-    .plan-action.pro-a { background: #3d5ce8; color: #fff; }
-    .plan-action.pro-a:hover { background: #2d4cd8; }
+    .plan-action.dl { background: #1f2538; color: #9aa2c0; }
+    .plan-action.dl:hover { background: #232a40; }
+    .plan-action.pro-a { background: #6d8bff; color: #fff; }
+    .plan-action.pro-a:hover { background: #5470e0; }
 
     /* ── FAQ ── */
     .faq-list {
@@ -805,7 +809,7 @@
       margin: 48px auto 0;
     }
     .faq-item {
-      border-bottom: 1px solid #1a1a28;
+      border-bottom: 1px solid #1c2030;
     }
     .faq-q {
       display: flex;
@@ -815,14 +819,14 @@
       cursor: pointer;
       font-size: 15px;
       font-weight: 500;
-      color: #c0c0d8;
+      color: #c9cfe6;
       transition: color .2s;
       user-select: none;
     }
     .faq-q:hover { color: #fff; }
     .faq-icon {
       font-size: 20px;
-      color: #3d5ce8;
+      color: #6d8bff;
       transition: transform .25s;
       flex-shrink: 0;
       margin-left: 16px;
@@ -830,7 +834,7 @@
     .faq-item.open .faq-icon { transform: rotate(45deg); }
     .faq-a {
       font-size: 14px;
-      color: #8282a4;
+      color: #8b92ad;
       line-height: 1.7;
       max-height: 0;
       overflow: hidden;
@@ -855,7 +859,7 @@
       transform: translateX(-50%);
       width: 700px;
       height: 400px;
-      background: radial-gradient(ellipse, rgba(61,92,232,0.12) 0%, transparent 70%);
+      background: radial-gradient(ellipse, rgba(109,139,255,0.12) 0%, transparent 70%);
       pointer-events: none;
     }
     .final h2 {
@@ -865,18 +869,18 @@
       margin-bottom: 12px;
       letter-spacing: -0.5px;
     }
-    .final p { font-size: 16px; color: #7c7c98; margin-bottom: 36px; }
+    .final p { font-size: 16px; color: #8b92ad; margin-bottom: 36px; }
 
     /* ── FOOTER ── */
     footer {
       text-align: center;
       padding: 28px 24px;
-      border-top: 1px solid #1a1a28;
+      border-top: 1px solid #1c2030;
       font-size: 12px;
-      color: #7c7c98;
+      color: #8b92ad;
       line-height: 2;
     }
-    footer a { color: #7070a0; text-decoration: none; }
+    footer a { color: #7a829f; text-decoration: none; }
     footer a:hover { color: #fff; }
     footer .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin-bottom: 6px; }
 
@@ -929,6 +933,10 @@
       from { opacity: 0; transform: translateY(18px); }
       to   { opacity: 1; transform: translateY(0); }
     }
+    /* заголовки — шрифтом логотипа, как в лаунчере RoleKit 2.0 */
+    h1, h2, .plan-price { font-family: 'Unbounded', 'Golos Text', sans-serif; letter-spacing: 0; }
+    .hero h1 { font-size: clamp(34px, 6vw, 66px); font-weight: 700; line-height: 1.15; }
+    h2 { font-weight: 700; }
   </style>
 </head>
 <body>
@@ -969,7 +977,7 @@
     <a class="btn-ghost" href="#features">Посмотреть возможности</a>
   </div>
 
-  <p class="hero-meta">Windows 10 / 11 · <span id="app-ver">v1.0.6</span> · Бесплатно</p>
+  <p class="hero-meta">Windows 10 / 11 · <span id="app-ver">v1.0.8</span> · Бесплатно</p>
   <div class="dl-count" title="Сколько раз скачали RoleKit.exe с GitHub (обновления тоже считаются)">
     <span class="dl-dot"></span><span><b class="dl-num">2 972</b> <span class="dl-word">скачивания</span></span>
   </div>
@@ -978,14 +986,8 @@
   <div class="preview-wrap">
     <div class="preview-glow"></div>
     <div class="preview-window">
-      <div class="window-titlebar">
-        <div class="dot dot-r"></div>
-        <div class="dot dot-y"></div>
-        <div class="dot dot-g"></div>
-        <span class="window-title">RoleKit</span>
-      </div>
       <div class="window-body">
-        <img src="screenshots/roleplay.png?v=106" alt="RoleKit: отыгровки на горячих клавишах">
+        <img src="screenshots/roleplay.png?v=108" alt="RoleKit: отыгровки на горячих клавишах">
       </div>
     </div>
   </div>
@@ -1006,7 +1008,7 @@
     <div class="feat">
       <span class="feat-icon">🤖</span>
       <h3>Автотекст</h3>
-      <p>Напишешь <code style="color:#5b7ef5;font-size:12px">/afsin</code> — скрипт сам отправит полный текст вызова. Никакого копипаста.</p>
+      <p>Напишешь <code style="color:#6d8bff;font-size:12px">/afsin</code> — скрипт сам отправит полный текст вызова. Никакого копипаста.</p>
     </div>
     <div class="feat">
       <span class="feat-icon">📖</span>
@@ -1076,7 +1078,7 @@
           <div><b>/me</b> подошёл к водительской двери</div>
         </div>
         <div class="demo-chat-bar">
-          <span class="demo-typed" id="demo-typed"><span style="color:#5b7ef5">/me</span> достал из кармана удостоверение</span><span class="demo-cursor">|</span>
+          <span class="demo-typed" id="demo-typed"><b>/me</b> достал из кармана удостоверение</span><span class="demo-cursor">|</span>
         </div>
       </div>
     </div>
@@ -1103,7 +1105,7 @@
           <div>Вы имеете право на получение адвокатской помощи.</div>
         </div>
         <div class="demo-chat-bar">
-          <span class="demo-typed" id="demo-typed2"><span style="color:#5b7ef5">/d</span> [ФСБ] - [Пра-во]: Запрашиваю адвоката к ФСИН</span><span class="demo-cursor">|</span>
+          <span class="demo-typed" id="demo-typed2"><b>/d</b> [ФСБ] - [Пра-во]: Запрашиваю адвоката к ФСИН</span><span class="demo-cursor">|</span>
         </div>
       </div>
     </div>
@@ -1121,27 +1123,27 @@
       <button class="slider-btn prev" onclick="slide(-1)">&#8592;</button>
       <div class="shots-grid" id="slider">
         <div class="shot" onclick="openLightbox(this)">
-          <img src="screenshots/profile.png?v=106" alt="Профиль">
+          <img src="screenshots/profile.png?v=108" alt="Профиль">
           <div class="shot-cap">Профиль</div>
         </div>
         <div class="shot" onclick="openLightbox(this)">
-          <img src="screenshots/roleplay.png?v=106" alt="Отыгровки">
+          <img src="screenshots/roleplay.png?v=108" alt="Отыгровки">
           <div class="shot-cap">Отыгровки</div>
         </div>
         <div class="shot" onclick="openLightbox(this)">
-          <img src="screenshots/autotext.png?v=106" alt="Автотекст">
+          <img src="screenshots/autotext.png?v=108" alt="Автотекст">
           <div class="shot-cap">Автотекст</div>
         </div>
         <div class="shot" onclick="openLightbox(this)">
-          <img src="screenshots/codex.png?v=106" alt="Кодексы">
+          <img src="screenshots/codex.png?v=108" alt="Кодексы">
           <div class="shot-cap">Кодексы</div>
         </div>
         <div class="shot" onclick="openLightbox(this)">
-          <img src="screenshots/record.png?v=106" alt="Запись экрана">
+          <img src="screenshots/record.png?v=108" alt="Запись экрана">
           <div class="shot-cap">Запись экрана</div>
         </div>
         <div class="shot" onclick="openLightbox(this)">
-          <img src="screenshots/theme.png?v=106" alt="Светлая тема">
+          <img src="screenshots/theme.png?v=108" alt="Светлая тема">
           <div class="shot-cap">Светлая тема</div>
         </div>
       </div>
@@ -1149,11 +1151,11 @@
     </div>
     <div class="panels-row reveal">
       <div class="shot" onclick="openLightbox(this)">
-        <img src="screenshots/panel_cheatsheet.png?v=106" alt="Шпаргалка F4 поверх игры" loading="lazy">
+        <img src="screenshots/panel_cheatsheet.png?v=108" alt="Шпаргалка F4 поверх игры" loading="lazy">
         <div class="shot-cap">Шпаргалка F4 поверх игры</div>
       </div>
       <div class="shot" onclick="openLightbox(this)">
-        <img src="screenshots/panel_koap.png?v=106" alt="Кодекс с форума поверх игры" loading="lazy">
+        <img src="screenshots/panel_koap.png?v=108" alt="Кодекс с форума поверх игры" loading="lazy">
         <div class="shot-cap">Кодекс с форума поверх игры</div>
       </div>
     </div>
@@ -1298,7 +1300,7 @@
         <span class="faq-icon">+</span>
       </div>
       <div class="faq-a">
-        Это стандартное предупреждение Windows для новых программ без дорогого сертификата. RoleKit безопасен. Нажми <strong style="color:#c0c0d8">«Подробнее»</strong> → <strong style="color:#c0c0d8">«Выполнить в любом случае»</strong> — и всё запустится.
+        Это стандартное предупреждение Windows для новых программ без дорогого сертификата. RoleKit безопасен. Нажми <strong style="color:#c9cfe6">«Подробнее»</strong> → <strong style="color:#c9cfe6">«Выполнить в любом случае»</strong> — и всё запустится.
       </div>
     </div>
     <div class="faq-item">
@@ -1642,7 +1644,7 @@
   function renderTyped(text) {
     if (/^\/(me|do|doc|n)\b/.test(text)) {
       const match = text.match(/^(\/\w+)(.*)/s);
-      typed.innerHTML = `<span style="color:#5b7ef5">${match[1]}</span>${match[2]}`;
+      typed.innerHTML = `<b>${match[1]}</b>${match[2]}`;
     } else {
       typed.textContent = text;
     }
@@ -1704,15 +1706,20 @@
     {
       trigger: '/afsin',
       lines: ['/d [ФСБ] - [Пра-во]: Запрашиваю адвоката к ФСИН. Время вызова:'],
+      // строка не уходит сама: её вставило в чат, время игрок дописывает и жмёт Enter
+      fill: ' 14:30',
     },
   ];
-  let autoDemoIdx = 0;
+  let autoDemoIdx = 0, autoFill = '';
   const typed2 = document.getElementById('demo-typed2');
   const keyTrigger = document.getElementById('dkey-trigger');
 
   function runAutoDemo() {
     const demo = autoDemos[autoDemoIdx % autoDemos.length];
     autoDemoIdx++;
+    // новый круг демо: строки прошлого круга из чата убираем, иначе результат виден раньше команды
+    demo.lines.forEach(l => { dropFromLog('demo-log2', l); dropFromLog('demo-log2', l + (demo.fill || '')); });
+    autoFill = demo.fill || '';
     typed2.innerHTML = '';
     keyTrigger.textContent = demo.trigger;
 
@@ -1746,11 +1753,20 @@
     const interval = setInterval(() => {
       if (i >= line.length) {
         clearInterval(interval);
-        setTimeout(() => {
+        const send = () => setTimeout(() => {
           pushLog('demo-log2', typed2.innerHTML);
           typed2.innerHTML = '';
           typeAutoLine(lines, lineIdx + 1);
         }, 600);
+        if (!autoFill || lineIdx < lines.length - 1) { send(); return; }
+        // последняя строка ждёт в чате: игрок неспешно дописывает время и отправляет
+        let k = 0;
+        setTimeout(() => {
+          const t = setInterval(() => {
+            if (k >= autoFill.length) { clearInterval(t); send(); return; }
+            renderTyped2(line + autoFill.slice(0, ++k));
+          }, 140);
+        }, 700);
         return;
       }
       renderTyped2(line.slice(0, i + 1));
@@ -1761,7 +1777,7 @@
   function renderTyped2(text) {
     if (/^\/(d|me|do)\b/.test(text)) {
       const match = text.match(/^(\/\w+)(.*)/s);
-      typed2.innerHTML = `<span style="color:#5b7ef5">${match[1]}</span>${match[2]}`;
+      typed2.innerHTML = `<b>${match[1]}</b>${match[2]}`;
     } else {
       typed2.textContent = text;
     }
