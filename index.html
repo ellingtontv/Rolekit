@@ -1706,15 +1706,20 @@
     {
       trigger: '/afsin',
       lines: ['/d [ФСБ] - [Пра-во]: Запрашиваю адвоката к ФСИН. Время вызова:'],
+      // строка не уходит сама: её вставило в чат, время игрок дописывает и жмёт Enter
+      fill: ' 14:30',
     },
   ];
-  let autoDemoIdx = 0;
+  let autoDemoIdx = 0, autoFill = '';
   const typed2 = document.getElementById('demo-typed2');
   const keyTrigger = document.getElementById('dkey-trigger');
 
   function runAutoDemo() {
     const demo = autoDemos[autoDemoIdx % autoDemos.length];
     autoDemoIdx++;
+    // новый круг демо: строки прошлого круга из чата убираем, иначе результат виден раньше команды
+    demo.lines.forEach(l => { dropFromLog('demo-log2', l); dropFromLog('demo-log2', l + (demo.fill || '')); });
+    autoFill = demo.fill || '';
     typed2.innerHTML = '';
     keyTrigger.textContent = demo.trigger;
 
@@ -1748,11 +1753,20 @@
     const interval = setInterval(() => {
       if (i >= line.length) {
         clearInterval(interval);
-        setTimeout(() => {
+        const send = () => setTimeout(() => {
           pushLog('demo-log2', typed2.innerHTML);
           typed2.innerHTML = '';
           typeAutoLine(lines, lineIdx + 1);
         }, 600);
+        if (!autoFill || lineIdx < lines.length - 1) { send(); return; }
+        // последняя строка ждёт в чате: игрок неспешно дописывает время и отправляет
+        let k = 0;
+        setTimeout(() => {
+          const t = setInterval(() => {
+            if (k >= autoFill.length) { clearInterval(t); send(); return; }
+            renderTyped2(line + autoFill.slice(0, ++k));
+          }, 140);
+        }, 700);
         return;
       }
       renderTyped2(line.slice(0, i + 1));
