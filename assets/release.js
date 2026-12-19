@@ -1,4 +1,8 @@
   const DL_FALLBACK = 4278;
+  // 20.12.2026 случайно удалены релизы v1.0.0–v1.0.6.1 — их скачивания GitHub больше не отдаёт.
+  // Последнее известное настоящее число — 4278 (сайт 19.12), оставшиеся релизы тогда давали не больше 1323,
+  // значит у удалённых было не меньше 2955. Берём нижнюю границу: счётчик может только недосчитать, не завысить.
+  const DL_DELETED = 2955;
   let dlShown = 0, dlReal = 0, dlAnim = null;
 
   function dlWord(n) {
@@ -34,7 +38,7 @@
       const r = await fetch('https://api.github.com/repos/ellingtontv/Rolekit/releases?per_page=100');
       if (!r.ok) throw 0;
       const list = await r.json();
-      const sum = list.reduce((acc, rel) => acc + (rel.assets || [])
+      const sum = DL_DELETED + list.reduce((acc, rel) => acc + (rel.assets || [])
         .filter(a => /\.exe$/i.test(a.name)).reduce((x, a) => x + (a.download_count || 0), 0), 0);
       // Своё недавнее скачивание: GitHub его ещё не посчитал — держим +1, пока не догонит
       let mine = null;
