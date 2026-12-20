@@ -1,3 +1,19 @@
+  async function showLauncherVersion() {
+    const label = document.getElementById('launcher-version');
+    if (!label) return;
+    try {
+      const response = await fetch('assets/launcher2.json', { cache: 'no-cache' });
+      if (!response.ok) return;
+      const { version } = await response.json();
+      if (typeof version === 'string' && /^\d+\.\d+\.\d+$/.test(version)) {
+        label.textContent = 'RoleKit ' + version;
+      }
+    } catch {
+      // При ошибке загрузки оставляем версию из HTML.
+    }
+  }
+  showLauncherVersion();
+
   const DL_FALLBACK = 4278;
   // 20.12.2026 случайно удалены релизы v1.0.0–v1.0.6.1 — их скачивания GitHub больше не отдаёт.
   // Последнее известное настоящее число — 4278 (сайт 19.12), оставшиеся релизы тогда давали не больше 1323,
