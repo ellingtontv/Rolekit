@@ -1,7 +1,8 @@
 {
-  "version": "2.0.1",
-  "url": "https://github.com/ellingtontv/Rolekit/releases/download/v2.0.1/RoleKit2.exe",
-  "sha256": "eaed127916293689faeadb5cede1d998a7b9328ee5bdbd4bfffc1d3eaf112325",
-  "size": 51509248,
-  "notes": "• Кодексы всех серверов приведены в порядок: пункты со своим наказанием — отдельными статьями, вернулись потерянные примечания\n• Pro пропал после переустановки Windows? Кнопка «Перепривязать к этому компьютеру»\n• Мелкие исправления и улучшения"
+  "version": "2.0.2",
+  "url": "https://github.com/ellingtontv/Rolekit/releases/download/v2.0.2/RoleKit2.exe",
+  "sha256": "3ebee9ec10bed1193a30615319ba706acf97809b6231ccf25e7adf6370f14687",
+  "size": 51648512,
+  "notes": "🔥 Новое меню F5 для Pro: игроки рядом прямо в меню — нажал на ник, и отыгровка ушла ему без ввода ID. Сценарии по шагам, статьи и наказания в цвете. Включай: Настройки → Меню F5\n• Длинные статьи больше не обрезаются в чате\n• Игра находится проще, Radmir всегда на переключателе",
+  "sig": "u1.d1Bzwv6fd8bNZxvwnDEpT1c2cQQnyrZfm5TE3eXk1swo2SWGs8jp7J7Yt5VJc5HsEyqadV2GIOB6/w8iEnd0AA=="
 }
