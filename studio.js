@@ -326,3 +326,7 @@ document.querySelectorAll('[data-cost]').forEach(btn=>btn.onclick=()=>{
  amount.textContent=btn.dataset.cost+' ₽';
  buy.textContent=btn.dataset.cost==='300'?'Купить Pro навсегда':'Купить Pro на 30 дней';
 });
+
+// ссылка «Windows ругается?» — раскрыть нужный вопрос
+function openHashFaq(){const d=location.hash&&document.querySelector('details'+location.hash);if(d)d.open=true}
+addEventListener('hashchange',openHashFaq);openHashFaq();
