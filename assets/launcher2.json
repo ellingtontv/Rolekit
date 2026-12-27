@@ -1,8 +1,14 @@
 {
-  "version": "2.0.2",
-  "url": "https://github.com/ellingtontv/Rolekit/releases/download/v2.0.2/RoleKit2.exe",
-  "sha256": "3ebee9ec10bed1193a30615319ba706acf97809b6231ccf25e7adf6370f14687",
-  "size": 51648512,
-  "notes": "🔥 Новое меню F5 для Pro: игроки рядом прямо в меню — нажал на ник, и отыгровка ушла ему без ввода ID. Сценарии по шагам, статьи и наказания в цвете. Включай: Настройки → Меню F5\n• Длинные статьи больше не обрезаются в чате\n• Игра находится проще, Radmir всегда на переключателе",
-  "sig": "u1.d1Bzwv6fd8bNZxvwnDEpT1c2cQQnyrZfm5TE3eXk1swo2SWGs8jp7J7Yt5VJc5HsEyqadV2GIOB6/w8iEnd0AA=="
+  "version": "2.0.3",
+  "url": "https://github.com/ellingtontv/Rolekit/releases/download/v2.0.3/RoleKit2.exe",
+  "sha256": "76c706817a200ec896cdd81e4ad310257caa31f773fd3c226a17d9dd7c230b10",
+  "size": 51633152,
+  "notes": "🎬 Запись игры переделана: движок OBS внутри, сам OBS не нужен. Плашку отыгровки можно перенести или скрыть (Настройки → Плашка отыгровки). Статьи из своих кодексов уходят в чат целиком. Обновлены кодексы.",
+  "sig": "u1.pPLRxlPrEoCpBuzj5LsWph7UUNidBHEaGrXSB3V6T6EhfZABl/XNNnmT8RcHnxBKiROGbTbUBL649urUHZsnDw==",
+  "setup": {
+    "url": "https://github.com/ellingtontv/Rolekit/releases/download/v2.0.3/RoleKit2-Setup.exe",
+    "sha256": "86c73ea17515972fde2be431dd3ac5c8896ef3f5f9a725828b877557b7049268",
+    "size": 65152299,
+    "sig": "u1.ZoIjrQiysaTtMziqyA80ZXZVN7vfuPC1mqtLxEZ91g8EseVbKjdvW62a6sib+DESWpG7H7Ruv4KgvblK7BKoDA=="
+  }
 }
