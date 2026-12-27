@@ -122,8 +122,8 @@
   const DEF = { nick: 'Robertt_Ellington', rank: 'Подполковник', fac: 'ФСБ' };
   const me = () => ({
     nick: field('f-nick').value.trim() || DEF.nick,
-    rank: field('f-rank').value.trim() || DEF.rank,
-    fac: field('f-fac').value.trim() || DEF.fac
+    rank: DEF.rank,
+    fac: DEF.fac
   });
   const fill = t => { const v = me(); return t.replace(/\{nick\}/g, v.nick).replace(/\{rank\}/g, v.rank).replace(/\{fac\}/g, v.fac); };
 
@@ -141,10 +141,6 @@
       '/me взял паспорт и открыл его',
       '/do На странице видна фотография.',
       '/me сверил фотографию с лицом гражданина']],
-    ['Задержание', 'Ситуация: подозреваемый не подчиняется', [
-      'Гражданин, вы задержаны! Не оказывайте сопротивления.',
-      '/me достал наручники и защёлкнул их на запястьях',
-      '/do Наручники надеты.']]
   ];
   const actions = document.querySelectorAll('[data-act]');
   let pending = [], current = 0, currentCombo = 'Alt + 1';
@@ -194,131 +190,25 @@
       else add();
     });
     race(replies);
-    tryReset();
   }
 
   // правка ника/звания — сразу перерисовать без анимации
-  ['f-nick', 'f-rank', 'f-fac'].forEach(id => field(id).addEventListener('input', () => demo(current, false, currentCombo)));
-
-  // ── «Набери сам» ──
-  const tryBtn = field('try-btn'), tryBox = document.querySelector('.try-box'),
-        tryInput = field('try-input'), tryTime = field('try-time'), tryResult = field('try-result');
-  let tryStart = 0, tryTimer = null;
-  const target = () => fill(situations[current][2][0]);
-  function tryReset() {
-    clearInterval(tryTimer); tryStart = 0;
-    tryBox.hidden = true; tryResult.hidden = true; tryBtn.hidden = false;
-    tryInput.value = ''; tryInput.classList.remove('bad');
-  }
-  tryBtn.onclick = () => {
-    tryBtn.hidden = true; tryBox.hidden = false; tryResult.hidden = true;
-    tryInput.placeholder = 'Печатай тут…';
-    const tt = field('try-target'); tt.textContent = 'Набери: '; const tb = document.createElement('b'); tb.textContent = target(); tt.append(tb);
-    tryTime.textContent = fmt(0);
-    tryInput.focus();
-  };
-  tryInput.addEventListener('input', () => {
-    const want = target(), got = tryInput.value;
-    if (!tryStart && got) {
-      tryStart = performance.now();
-      tryTimer = setInterval(() => tryTime.textContent = fmt((performance.now() - tryStart) / 1000), 100);
-    }
-    tryInput.classList.toggle('bad', !want.toLowerCase().startsWith(got.toLowerCase()));
-    if (got.trim().toLowerCase() === want.toLowerCase()) {
-      clearInterval(tryTimer);
-      const sec = (performance.now() - tryStart) / 1000;
-      tryBox.hidden = true;
-      tryResult.hidden = false;
-      tryResult.innerHTML = '';
-      const b = document.createElement('b'); b.textContent = fmt(sec);
-      tryResult.append('Ты набрал одну строку за ', b, '. RoleKit отправит все три за ' + fmt(situations[current][2].length * 0.6) + ' — и без опечаток.');
-    }
-  });
-  tryInput.addEventListener('keydown', e => { if (e.key === 'Escape') tryReset(); });
-
-  // ── Круговое меню: держи J, наведи, отпусти ──
-  const ring = field('ring'), ringSvg = ring.querySelector('svg'), ringBtn = field('ring-btn');
-  const SECT = 4, R1 = 44, R2 = 104;
-  const pt = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return [(r * Math.cos(a)).toFixed(2), (r * Math.sin(a)).toFixed(2)]; };
-  const ns = 'http://www.w3.org/2000/svg';
-  const sectors = [];
-  for (let i = 0; i < SECT; i++) {
-    const a0 = i * 360 / SECT - 45 + 2, a1 = (i + 1) * 360 / SECT - 45 - 2, mid = (a0 + a1) / 2;
-    const [x0, y0] = pt(R2, a0), [x1, y1] = pt(R2, a1), [x2, y2] = pt(R1, a1), [x3, y3] = pt(R1, a0);
-    const g = document.createElementNS(ns, 'g');
-    const path = document.createElementNS(ns, 'path');
-    path.setAttribute('d', `M${x0} ${y0}A${R2} ${R2} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${R1} ${R1} 0 0 0 ${x3} ${y3}Z`);
-    const [tx, ty] = pt(74, mid);
-    const text = document.createElementNS(ns, 'text');
-    text.setAttribute('x', tx); text.setAttribute('y', ty);
-    const words = situations[i][0].split(' ');
-    words.forEach((w, k) => {
-      const ts = document.createElementNS(ns, 'tspan');
-      ts.setAttribute('x', tx); ts.setAttribute('dy', k ? '1.15em' : (-(words.length - 1) * 0.575 + 0.35) + 'em');
-      ts.textContent = w; text.append(ts);
-    });
-    g.append(path, text);
-    g.addEventListener('pointerenter', () => pick(i));
-    g.addEventListener('click', () => { pick(i); ringFire(); });
-    ringSvg.append(g); sectors.push(g);
-  }
-  const center = document.createElementNS(ns, 'text');
-  center.setAttribute('class', 'ring-center'); center.setAttribute('y', '0.35em'); center.textContent = 'J';
-  ringSvg.append(center);
-
-  let ringOpen = false, ringSel = -1;
-  function pick(i) { ringSel = i; sectors.forEach((g, k) => g.classList.toggle('on', k === i)); }
-  function ringShow(byKey) {
-    if (ringOpen) return;
-    ring.querySelector('.ring-hint').textContent = byKey ? 'Наведи на действие и отпусти J' : 'Выбери действие';
-    ringOpen = true; pick(-1);
-    ring.hidden = false; ringBtn.setAttribute('aria-pressed', 'true');
-    requestAnimationFrame(() => ring.classList.add('open'));
-  }
-  function ringHide() {
-    ringOpen = false; ring.classList.remove('open'); ringBtn.setAttribute('aria-pressed', 'false');
-    setTimeout(() => { if (!ringOpen) ring.hidden = true; }, 160);
-  }
-  function ringFire() {
-    const i = ringSel; ringHide();
-    if (i >= 0) demo(i, true, 'J · круг');
-  }
-  // выбор сектора по направлению мыши от центра — как в игре, не обязательно попадать точно
-  ring.addEventListener('pointermove', e => {
-    const r = ringSvg.getBoundingClientRect();
-    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-    if (Math.hypot(dx, dy) < r.width * 0.12) return pick(-1);
-    const deg = (Math.atan2(dy, dx) * 180 / Math.PI + 90 + 45 + 360) % 360;
-    pick(Math.floor(deg / (360 / SECT)));
-  });
-  ring.addEventListener('click', e => { if (e.target === ring) ringHide(); });
-  ringBtn.onclick = () => ringOpen ? ringHide() : ringShow(false);
+  ['f-nick'].forEach(id => field(id).addEventListener('input', () => demo(current, false, currentCombo)));
 
   // ── Клавиши, пока демо на экране ──
   let demoVisible = false;
-  new IntersectionObserver(([en]) => { demoVisible = en.isIntersecting; if (!demoVisible && ringOpen) ringHide(); },
+  new IntersectionObserver(([en]) => { demoVisible = en.isIntersecting; },
     { threshold: 0.255 }).observe(document.querySelector('#demo'));
   const typing = () => /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
   document.addEventListener('keydown', e => {
     if (!demoVisible || typing() || e.ctrlKey || e.metaKey) return;
     const n = { Digit1: 0, Digit2: 1, Digit3: 2, Numpad1: 0, Numpad2: 1, Numpad3: 2 }[e.code];
     if (n !== undefined) { e.preventDefault(); demo(n, true, (e.altKey ? 'Alt + ' : '') + (n + 1)); return; }
-    if (e.code === 'KeyJ' && !e.altKey) { e.preventDefault(); if (!e.repeat) ringShow(true); }
-    if (e.key === 'Escape' && ringOpen) ringHide();
   });
-  document.addEventListener('keyup', e => { if (e.code === 'KeyJ' && ringOpen) ringFire(); });
-  window.addEventListener('blur', () => ringOpen && ringHide());
 
   demo(0, false);
   actions.forEach((btn, i) => btn.onclick = () => demo(i));
   document.querySelectorAll('a[href="#demo"]').forEach(link => link.addEventListener('click', () => demo(0)));
-  const screens = document.querySelectorAll('[data-screen]');
-  const screenshot = document.querySelector('.preview img');
-  screens.forEach(btn => btn.onclick = () => {
-    screens.forEach(t => t.setAttribute('aria-pressed', String(t === btn)));
-    screenshot.src = 'screenshots/v2_' + btn.dataset.screen + '.png';
-    screenshot.alt = btn.querySelector("span").firstChild.textContent + ' — RoleKit 2.0';
-  });
 })();
 const amount=document.querySelector('#amount'), buy=document.querySelector('.buy');
 document.querySelectorAll('[data-cost]').forEach(btn=>btn.onclick=()=>{
