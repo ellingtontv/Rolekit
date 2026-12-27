@@ -7,8 +7,8 @@
   "sig": "u1.pPLRxlPrEoCpBuzj5LsWph7UUNidBHEaGrXSB3V6T6EhfZABl/XNNnmT8RcHnxBKiROGbTbUBL649urUHZsnDw==",
   "setup": {
     "url": "https://github.com/ellingtontv/Rolekit/releases/download/v2.0.3/RoleKit2-Setup.exe",
-    "sha256": "86c73ea17515972fde2be431dd3ac5c8896ef3f5f9a725828b877557b7049268",
-    "size": 65152299,
-    "sig": "u1.ZoIjrQiysaTtMziqyA80ZXZVN7vfuPC1mqtLxEZ91g8EseVbKjdvW62a6sib+DESWpG7H7Ruv4KgvblK7BKoDA=="
+    "sha256": "b2818ab29e0f2c4df8279a615922d5ea904ecf666bfa48a44934645dee292c10",
+    "size": 65144959,
+    "sig": "u1.EIb2mkVJOv2DlZx0xgIllTMPjQ+BsqgvIYto+YCTEe5AElU8dGyteLgwjif/BIhkGMovPjO4xWYYIXyRXqTzDQ=="
   }
 }
