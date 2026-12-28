@@ -1,14 +1,14 @@
 {
-  "version": "2.0.3",
-  "url": "https://github.com/ellingtontv/Rolekit/releases/download/v2.0.3/RoleKit2.exe",
-  "sha256": "76c706817a200ec896cdd81e4ad310257caa31f773fd3c226a17d9dd7c230b10",
-  "size": 51633152,
-  "notes": "🎬 Запись игры переделана: движок OBS внутри, сам OBS не нужен. Плашку отыгровки можно перенести или скрыть (Настройки → Плашка отыгровки). Статьи из своих кодексов уходят в чат целиком. Обновлены кодексы.",
-  "sig": "u1.pPLRxlPrEoCpBuzj5LsWph7UUNidBHEaGrXSB3V6T6EhfZABl/XNNnmT8RcHnxBKiROGbTbUBL649urUHZsnDw==",
+  "version": "2.0.4",
+  "url": "https://github.com/ellingtontv/Rolekit/releases/download/v2.0.4/RoleKit2.exe",
+  "sha256": "5f3b9f4cd5d005f5a8108fbbf3e700c043771484091e13170cfe936d023c782c",
+  "size": 51648000,
+  "notes": "Надёжнее и безопаснее: усилена защита Pro, чужие профили проверяются при импорте, пробный период больше не заменяет купленный Pro. Без интернета Pro работает 7 дней.",
+  "sig": "u1.I0is80mYM6CNYGfFA47m/qxYp9w8S4X15mG90XG8VR8sTl0jXiACd4igjDVt6zxKpKaIrOX0ZlbHvAoiJQ1mDw==",
   "setup": {
-    "url": "https://github.com/ellingtontv/Rolekit/releases/download/v2.0.3/RoleKit2-Setup.exe",
-    "sha256": "a7f4b69100e590998211cd534c7204128c06f2c82705574f826c3baca8f6ee04",
-    "size": 65224817,
-    "sig": "u1.cWh39ndwmbIFNfWmn/esBTbDHhxuBk/RyFu/Fr7jg/Oab6/XG1dNH5BJBKUKg0B6dGf94pK8n7acWJJt7zUZBw=="
+    "url": "https://github.com/ellingtontv/Rolekit/releases/download/v2.0.4/RoleKit2-Setup.exe",
+    "sha256": "7ffe8f8b0bd8d561b0886bdbd4f8580db2eb67be1c71a2b718be26e1511e4ace",
+    "size": 65241057,
+    "sig": "u1.+z47BMG2pkWFlf42PK5VURHj0wArECbZUV4qBj3gDd1gz2z58N5pCrUjp03/FiKI4cvGK3GJ8yL0ElABVmzkCA=="
   }
 }
