@@ -211,10 +211,11 @@
   document.querySelectorAll('a[href="#demo"]').forEach(link => link.addEventListener('click', () => demo(0)));
 })();
 const amount=document.querySelector('#amount'), buy=document.querySelector('.buy');
+if(Date.now()>=Date.UTC(2027,0,2,21)){document.querySelector('[data-cost="300"]').dataset.cost='365';amount.textContent='365 ₽'} // «навсегда» с 3 января 2027, 00:00 МСК
 document.querySelectorAll('[data-cost]').forEach(btn=>btn.onclick=()=>{
  document.querySelectorAll('[data-cost]').forEach(x=>x.setAttribute('aria-pressed',String(btn===x)));
  amount.textContent=btn.dataset.cost+' ₽';
- buy.textContent=btn.dataset.cost==='300'?'Купить Pro навсегда':'Купить Pro на 30 дней';
+ buy.textContent=btn.dataset.cost==='100'?'Купить Pro на 30 дней':'Купить Pro навсегда';
 });
 
 // ссылка «Windows ругается?» — раскрыть нужный вопрос

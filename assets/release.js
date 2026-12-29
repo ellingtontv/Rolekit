@@ -89,7 +89,7 @@
   }));
   const PAY_ENABLED = true;
   const PAY_API = ['https://api.ellingtontv.fun', 'https://api.miniups.store'];
-  const PLANS = { month: 'Pro на месяц — 100 ₽ за 30 дней', forever: 'Pro навсегда — 300 ₽ один раз' };
+  const PLANS = { month: 'Pro на месяц — 100 ₽ за 30 дней', forever: `Pro навсегда — ${Date.now() < Date.UTC(2027, 0, 2, 21) ? 300 : 365} ₽ один раз` };
   const $ = id => document.getElementById(id);
   let payPlan = 'month';
 
