@@ -1,6 +1,7 @@
 (() => {
   const root = document.documentElement, NS = 'http://www.w3.org/2000/svg';
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, WIN = root.classList.contains('winter');   // зимой — winter.css и папка winter/
+  const first = document.querySelector('.z-home .z-world img'); if (first && !WIN) first.src = 'frames/home-2x.webp';
   if (!still) root.classList.add('js');
 
   // ── Круг J. Иконки — из плагина (ui/rolekit_ui.js, RK_ICONS) ──
@@ -18,6 +19,7 @@
   const CUFFS = 3;
   const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p && p.append(e); return e; };
   const sec = document.querySelector('.z-ring'), svg = sec.querySelector('svg'), rim = svg.querySelector('.rim');
+  if (WIN) { const f = document.createElementNS(NS, 'image'); for (const [k, v] of Object.entries({ href: 'winter/rime.webp', x: -210, y: -210, width: 420, height: 420, class: 'rime' })) f.setAttribute(k, v); svg.querySelector('.disc').after(f); }
   const hubT = svg.querySelector('.hub-t'), logs = [...sec.querySelectorAll('.z-log p')], host = svg.querySelector('.items');
   const items = ITEMS.map(([ic, a, b, name], i) => {
     const ang = (i * 45 - 90) * Math.PI / 180, x = Math.cos(ang) * 150, y = Math.sin(ang) * 150;
@@ -77,7 +79,12 @@
   };
   const HOME = [0, 0, 1120, 700];
   SHOTS.home = { end: 8.4, still: 0, frames: [[0, 'home', HOME], [2.4, 'home-r', HOME], [4.8, 'home', HOME], [6.4, 'home-p', HOME]],
-    cur: [[0, 700, 560, 0], [1.3, 1033, 283, 700], [3.8, 980, 283, 500], [5.6, 398, 285, 700]], clicks: [2.25, 4.65], cams: [{ t: 0, b: HOME, m: HOME }] };
+    cur: root.classList.contains('winter') ? [[0, 700, 560, 0], [1.3, 1041, 304, 700], [3.8, 1007, 304, 500], [5.6, 398, 285, 700]] : [[0, 700, 560, 0], [1.3, 1033, 283, 700], [3.8, 980, 283, 500], [5.6, 398, 285, 700]], clicks: [2.25, 4.65], cams: [{ t: 0, b: HOME, m: HOME }] };
+  // ледяной круг Pro: сценарий раскрывается веером. Снимки лежат в winter/ и видны круглый год
+  SHOTS.ice = { end: 8.4, still: 6,
+    frames: [[0, '', HOME], [.6, 'i-open', HOME], [2.35, 'i-arr', HOME], [4.45, 'i-f0', HOME], [4.75, 'i-f1', HOME], [5.1, 'i-f2', HOME], [7.4, '', HOME]],
+    cur: [[0, 560, 350, 0], [1.9, 647, 263, 600], [4, 575, 92, 550], [4.55, 650, 98, 300], [4.85, 738, 142, 400]], clicks: [.6, 7.4],
+    cams: [{ t: 0, b: [325, 0, 582, 588], m: [325, 0, 582, 588] }] };
   // смена: запись → аресты и штрафы → журнал → отчёт
   SHOTS.shift = { end: 14.2, still: 5,
     frames: [[0, 's-0', HOME], [.7, 's-rec', HOME], [2.6, 's-arr', HOME], [4.5, 's-tic', HOME], [6.3, 's-stop', HOME], [8, 's-gal', HOME], [9.8, 's-rep', HOME], [11.9, 's-cop', HOME]],
@@ -107,7 +114,7 @@
         const i = new Image(); i.alt = ''; i.decoding = 'async'; i.style.cssText = `left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px`;
         world.insertBefore(i, cur); return i;
       });
-      imgs.forEach((i, k) => { if (!i) return; const ok = () => { ready.add(k); if (!raf) { shown = null; draw(true); } }; i.src = `frames/${S.frames[k][1]}-${q}x.webp`; i.decode().then(ok, ok); });
+      imgs.forEach((i, k) => { if (!i) return; const ok = () => { ready.add(k); if (!raf) { shown = null; draw(true); } }; i.src = `${WIN || S.frames[k][1][0] === 'i' ? 'winter' : 'frames'}/${S.frames[k][1]}-${q}x.webp`; i.decode().then(ok, ok); });
     }
     function draw(jump) {
       const c = camAt(); if (c !== cam || jump) aim(c, !jump);
