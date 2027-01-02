@@ -1,14 +1,14 @@
 {
-  "version": "2.0.5",
-  "url": "https://github.com/ellingtontv/Rolekit/releases/download/v2.0.5/RoleKit2.exe",
-  "sha256": "6791fdb7cc144e9ec502572096b039804ed79c8cac2fb214cab97293e4d17a84",
-  "size": 54394880,
-  "notes": "Зимнее обновление: ледяной круг для Pro, размер круга 80–130 %, снег и гирлянда в лаунчере и игре, поиск по законам понимает похожие слова.",
-  "sig": "u1.bd+bKiuwwu4d6cwrRLJXKU6UNlNPr9+kRZXxlcUN/fuWsFOlM4ceRU02iorYnecjRdQRW2eGyWsQor4CTS2vCQ==",
+  "version": "2.0.6",
+  "url": "https://github.com/ellingtontv/Rolekit/releases/download/v2.0.6/RoleKit2.exe",
+  "sha256": "691ff53c5631044229b54b1f3c0edde3a02d3eb730c0ae33b4711ae6c8dfdf16",
+  "size": 55448064,
+  "notes": "Планшет с законами в игре: все законы сервера, поиск, карты территорий, выделить и скопировать. Открыть — F5 → «Планшет» или команда /tablet.",
+  "sig": "u1.lFAiXoy3+XImGNhiwxdHlmlrMIZJyhsVeOcpTtIvVsECLUfZ1B2HGrdjj7GQCZalh/W3XNnhVjl2iZqmTtW8AQ==",
   "setup": {
-    "url": "https://github.com/ellingtontv/Rolekit/releases/download/v2.0.5/RoleKit2-Setup.exe",
-    "sha256": "50e24e6ac094fef4481303f581215fdb379894e661e4a824c1f27bf141411610",
-    "size": 67986917,
-    "sig": "u1.x+lQoADEgRYZ6lZ0fx/Nyz2MauEhaAjyJGaWcH1GcrMR9xI3UF4Im5fJGYI20Xb5w1hL5ZZUk6F8x7m3sDDOBA=="
+    "url": "https://github.com/ellingtontv/Rolekit/releases/download/v2.0.6/RoleKit2-Setup.exe",
+    "sha256": "08e79c6b7bfee5633387c0dcb8b02c5b3c77fb13692e0d807e4ebabaaeb21cb0",
+    "size": 68962864,
+    "sig": "u1.jkNA4RZPJRxW4tZlTm1ovCM6SHneOb+RVQg9NeqjXmhH9oDvpRlh3SaDTC5GnLfvylyHH9TLPH/3m3RXVlH2DQ=="
   }
 }
