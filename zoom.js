@@ -1,68 +1,8 @@
 (() => {
-  const root = document.documentElement, NS = 'http://www.w3.org/2000/svg';
+  const root = document.documentElement;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, WIN = root.classList.contains('winter');   // зимой — winter.css и папка winter/
   const first = document.querySelector('.z-home .z-world img'); if (first && !WIN) first.src = 'frames/home-2x.webp';
   if (!still) root.classList.add('js');
-
-  // ── Круг J. Иконки — из плагина (ui/rolekit_ui.js, RK_ICONS) ──
-  const I = {
-    wave: 'M7 12V6.5a1.5 1.5 0 0 1 3 0V11M10 10.5V4.5a1.5 1.5 0 0 1 3 0V10.5M13 10.5V5.5a1.5 1.5 0 0 1 3 0V11.5M16 11.5V8.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6 6 0 0 1-5-2.7L4 14.6a1.5 1.5 0 0 1 2.4-1.7L7 14',
-    steps: 'M10 6h10M10 12h10M10 18h10M4.5 5.5l1 1 2-2M4.5 11.5l1 1 2-2M5 18h1',
-    talk: 'M4 5h16v11H9l-5 4zM8 9.5h8M8 12.5h5',
-    cuffs: 'M7 10a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9zM17 10a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9zM8 10l2-3h4l2 3',
-    mega: 'M3 10v4h3l8 5V5l-8 5zM17.5 9a4 4 0 0 1 0 6M20 6.5a7.5 7.5 0 0 1 0 11',
-    folder: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18',
-    rights: 'M12 3v18M6 21h12M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z'
-  };
-  const ITEMS = [['wave', 'Приветствие'], ['steps', 'Арест', '8 шаг.'], ['talk', 'Доклад', 'в рацию', 1], ['cuffs', 'Наручники'],
-    ['steps', 'Штраф', '4 шаг.'], ['mega', 'Погоня:', 'мегафон', 1], ['folder', 'Транспорт'], ['rights', 'Права', 'задержанного', 1]];
-  const CUFFS = 3;
-  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p && p.append(e); return e; };
-  const sec = document.querySelector('.z-ring'), svg = sec.querySelector('svg'), rim = svg.querySelector('.rim');
-  if (WIN) { const f = document.createElementNS(NS, 'image'); for (const [k, v] of Object.entries({ href: 'winter/rime.webp', x: -210, y: -210, width: 420, height: 420, class: 'rime' })) f.setAttribute(k, v); svg.querySelector('.disc').after(f); }
-  const hubT = svg.querySelector('.hub-t'), logs = [...sec.querySelectorAll('.z-log p')], host = svg.querySelector('.items');
-  const items = ITEMS.map(([ic, a, b, name], i) => {
-    const ang = (i * 45 - 90) * Math.PI / 180, x = Math.cos(ang) * 150, y = Math.sin(ang) * 150;
-    const pos = el('g', { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` }, host), g = el('g', { class: 'it' }, pos);
-    const mv = el('g', { class: 'mv', style: `--dx:${(-x * .45).toFixed(1)}px;--dy:${(-y * .45).toFixed(1)}px` }, g);
-    el('circle', { class: 'spot', r: 50 }, mv);
-    el('path', { class: 'ic', d: I[ic], transform: `translate(-12 ${b ? -32 : -26})` }, mv);
-    const t1 = el('text', { y: b ? 8 : 15 }, mv); t1.textContent = a;
-    if (b) { const t2 = el('text', { y: 23, class: name ? '' : 'st' }, mv); t2.textContent = b; }
-    return { g, name: name ? a + ' ' + b : a };
-  });
-  let scrollSel = CUFFS, hover = -1;
-  function select() {
-    const s = hover >= 0 ? hover : scrollSel;
-    items.forEach((it, i) => it.g.classList.toggle('on', i === s));
-    hubT.textContent = s < 0 ? 'RoleKit' : items[s].name.replace('Погоня: ', '').replace(/^./, c => c.toUpperCase()).replace('Права задержанного', 'Права');
-  }
-  // направление от центра, как в игре: попадать точно не нужно
-  svg.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch') return;
-    const r = svg.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, d = Math.hypot(dx, dy) / r.width * 460;
-    let h = d < 72 || d > 215 ? -1 : Math.round((Math.atan2(dy, dx) * 180 / Math.PI + 450) % 360 / 45) % 8;
-    if (h >= 0 && items[h].g.classList.contains('off')) h = -1;
-    if (h !== hover) { hover = h; select(); }
-  });
-  svg.addEventListener('pointerleave', () => { hover = -1; select(); });
-  function build(p) {                       // p: 0 — пусто, 1 — собран
-    rim.style.strokeDashoffset = 1 - Math.min(1, p / .5);
-    items.forEach((it, i) => it.g.classList.toggle('off', p < .04 + i * .06));
-    scrollSel = p >= .58 ? CUFFS : -1;
-    logs.forEach((l, i) => l.classList.toggle('off', p < .7 + i * .13));
-    select();
-  }
-  if (still) select();
-  else {
-    build(0);
-    new IntersectionObserver(([e], o) => {
-      if (!e.isIntersecting) return;
-      o.disconnect(); const t0 = performance.now();
-      const run = t => { const p = Math.min(1, Math.max(0, t - t0) / 1900); build(p); if (p < 1) requestAnimationFrame(run); };
-      requestAnimationFrame(run);
-    }, { threshold: .35 }).observe(svg);
-  }
 
   // ── Показ интерфейса: снимки настоящего RoleKit (2x/3x) на векторном фоне, курсор — SVG.
   // Координаты — в «экране» 1120×700. b — рамка камеры, m — она же для узкого экрана. ──
@@ -78,6 +18,12 @@
       cams: [{ t: 0, b: [538, 2, 572, 480], m: [544, 50, 400, 400] }, { t: 4, b: [538, 2, 572, 480], m: [728, 130, 385, 385] }, { t: 6.7, b: [325, 192, 470, 246], m: [325, 192, 470, 246] }] }
   };
   const HOME = [0, 0, 1120, 700];
+  // планшет: первый кадр — та же панель F5, остальные (p-*) не зависят от времени года и лежат в frames/. Снимает Идеи/Сайт-планшет/make.py
+  SHOTS.tablet = { end: 12.6, still: 5.6,
+    frames: [[0, 'f5-open', P], [1.2, 'p-home', HOME], [3.3, 'p-law', HOME], [5.4, 'p-map', HOME], [8.5, 'p-s1', HOME], [8.72, 'p-s2', HOME], [8.94, 'p-s3', HOME], [9.16, 'p-s4', HOME], [9.38, 'p-s5', HOME]],
+    cur: [[0, 700, 430, 0], [.2, 858, 114, 600], [1.9, 317, 541, 800], [4.1, 804, 118, 800], [7.2, 250, 125, 800], [9.7, 300, 168, 500]], clicks: [1.08, 3.18, 5.28, 8.25],
+    cams: [{ t: 0, b: [538, 2, 572, 480], m: [620, 2, 400, 370] }, { t: 1.2, b: [155, 15, 810, 670], m: [165, 180, 440, 405] }, { t: 3.3, b: [155, 15, 810, 670], m: [420, 30, 535, 492] },
+      { t: 7.2, b: [155, 15, 810, 670], m: [165, 25, 480, 442] }, { t: 10, b: [155, 15, 810, 670], m: [420, 30, 535, 492] }] };
   SHOTS.home = { end: 8.4, still: 0, frames: [[0, 'home', HOME], [2.4, 'home-r', HOME], [4.8, 'home', HOME], [6.4, 'home-p', HOME]],
     cur: root.classList.contains('winter') ? [[0, 700, 560, 0], [1.3, 1041, 304, 700], [3.8, 1007, 304, 500], [5.6, 398, 285, 700]] : [[0, 700, 560, 0], [1.3, 1033, 283, 700], [3.8, 980, 283, 500], [5.6, 398, 285, 700]], clicks: [2.25, 4.65], cams: [{ t: 0, b: HOME, m: HOME }] };
   // ледяной круг Pro: сценарий раскрывается веером. Снимки лежат в winter/ и видны круглый год
@@ -114,7 +60,7 @@
         const i = new Image(); i.alt = ''; i.decoding = 'async'; i.style.cssText = `left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px`;
         world.insertBefore(i, cur); return i;
       });
-      imgs.forEach((i, k) => { if (!i) return; const ok = () => { ready.add(k); if (!raf) { shown = null; draw(true); } }; i.src = `${WIN || S.frames[k][1][0] === 'i' ? 'winter' : 'frames'}/${S.frames[k][1]}-${q}x.webp`; i.decode().then(ok, ok); });
+      imgs.forEach((i, k) => { if (!i) return; const ok = () => { ready.add(k); if (!raf) { shown = null; draw(true); } }; const n = S.frames[k][1]; i.src = `${n[0] === 'i' || WIN && n[0] !== 'p' ? 'winter' : 'frames'}/${n}-${q}x.webp${/^(f5|k)-/.test(n) ? '?v=2' : ''}`; i.decode().then(ok, ok); });
     }
     function draw(jump) {
       const c = camAt(); if (c !== cam || jump) aim(c, !jump);

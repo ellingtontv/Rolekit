@@ -31,20 +31,9 @@ nav a{color:#c9d2e9}
 .product{margin-top:14px;margin-bottom:0;border:1px solid #788dbb70;background:#161e34;padding:5px;border-radius:18px;box-shadow:0 16px 54px #03061366}
 .captionRow{text-align:center;padding:15px 4px 0}
 #caption{margin:0 auto;color:#bac4dc;font-size:16px;min-height:0}
-.estimate summary{font-weight:500;font-size:15px;color:var(--accent);display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:6px 0}
 .block{padding-block:clamp(52px,6vw,92px);max-width:1080px}
 h2{font-weight:600;font-size:clamp(26px,2.8vw,43px);line-height:1.2;letter-spacing:-.033em;text-wrap:balance}
-.demo{grid-template-columns:40% minmax(0,1fr);gap:6%}
-.explain>p,#features small{color:var(--muted)}
-.me-fields label{color:#adbcdc}
-.triggers button{font-size:15px;padding:11px;border-radius:10px}
-.chat{padding:clamp(18px,2.3vw,34px);border-radius:16px;box-shadow:none;background:#101624}
-.chat .log{padding:20px 0;min-height:172px}
-.race-try #try-btn{font-size:15px;color:#bdceff}
-.estimate{border:none}
-.estimate summary{font-size:13px;color:#b7c2dc}
-.estimate summary:after{font-size:16px}
-.estimate p{font-size:14px;padding:4px 0}
+#features small{color:var(--muted)}
 #features{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:6%;align-items:center}
 #features>div:first-child{grid-column:2;grid-row:1}
 #features .monitor{grid-column:1;grid-row:1;background:none;padding:0;border:0;box-shadow:none}
@@ -82,8 +71,6 @@ h2{font-weight:600;font-size:clamp(26px,2.8vw,43px);line-height:1.2;letter-spaci
 .site-footer{color:#aebbd4;padding-block:40px}
 @media(max-width:980px){
  .tour button{padding-inline:11px}
- .demo{grid-template-columns:1fr;gap:26px}
- .explain{max-width:none}
  #features{display:flex;flex-direction:column;gap:28px;align-items:stretch}
  #features h2 br{display:none}
  #features .monitor{width:100%}
@@ -117,7 +104,7 @@ h2{font-weight:600;font-size:clamp(26px,2.8vw,43px);line-height:1.2;letter-spaci
  #faq summary{font-size:16px}
  .site-footer{font-size:14px}
 }
-@media(max-width:390px){.options article{padding:18px}.offerHead{gap:6px}.triggers button{font-size:14px}}
+@media(max-width:390px){.options article{padding:18px}.offerHead{gap:6px}}
 @media(min-width:981px){
  .classic{padding-top:clamp(36px,3.1vw,62px)}
  .classic:before{height:clamp(740px,62vw,1050px);background-size:100% 100%,165% auto;background-position:center,left 30%;background-repeat:no-repeat}
@@ -135,8 +122,6 @@ h2{font-weight:600;font-size:clamp(26px,2.8vw,43px);line-height:1.2;letter-spaci
 .classic .sub b{font-weight:580}
 .hero-actions .green,.final .btn.green{background:#4862d3}
 #features .switches button[aria-pressed=true]{background:transparent}
-#demo h2{max-width:14em}
-#demo .explain>p{margin-top:16px}
 #game video:focus-visible{outline-offset:-5px}
 @media(min-width:981px){
  .classic h1{font-size:clamp(40px,4.45vw,66px)}
@@ -157,10 +142,7 @@ h2{font-weight:600;font-size:clamp(26px,2.8vw,43px);line-height:1.2;letter-spaci
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .bar .brand b{font-size:11px}
-.race-row em{background:none;-webkit-text-fill-color:currentColor;color:#d1dcff}
-.race-row.rk b{background:#96adff;box-shadow:none}
 #faq{padding-top:clamp(40px,5vw,74px)}
-#demo .triggers button{min-height:44px}
 @media(max-width:720px){.bar .burger{width:38px}.captionRow #caption{min-height:44px}}
 
 .comparison table{border-collapse:separate;border-spacing:0;table-layout:fixed;overflow:hidden;border-radius:16px;border:1px solid #2a334a;margin:10px 0 18px;background:#101521}
